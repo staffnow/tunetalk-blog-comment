@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Staff Now | Blog Comment Research Workspace</title>
+<meta name="description" content="Claim a shared keyword, discover relevant blogs with Google search footprints, and prepare useful comments with ChatGPT or Gemini.">
+<meta name="theme-color" content="#145b3b">
+<style>
+:root{--green:#075b35;--green2:#137a45;--green3:#e8f6eb;--gold:#e6c85e;--ink:#17251d;--muted:#64746a;--line:#d9e7dc;--bg:#f6faf6;--blue:#1769c2;--shadow:0 12px 32px rgba(17,69,40,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:inherit}.page{max-width:1120px;margin:auto;padding:28px 20px 56px}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:20px}.logo{width:44px;height:44px;border-radius:13px;background:var(--green);color:white;display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:0 5px 12px #075b3526}.brand{font-weight:850;letter-spacing:.1em;font-size:13px}.brand small{display:block;color:var(--muted);letter-spacing:0;font-weight:500;font-size:12px}
+.hero{background:linear-gradient(125deg,#07532f,#137a45);border-radius:22px;padding:30px;color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff22;border-radius:50%;right:-65px;top:-130px;box-shadow:0 0 0 28px #ffffff09,0 0 0 58px #ffffff08}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-weight:850;font-size:10px;color:#e9d78f}.hero h1{font-size:clamp(27px,4vw,39px);line-height:1.15;margin:8px 0 7px;max-width:720px}.hero p{margin:0;color:#e1eee5;max-width:710px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:13px 16px;box-shadow:var(--shadow)}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:22px;color:var(--green)}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:var(--shadow);margin-top:14px}.card h2{margin:0 0 4px;font-size:19px;letter-spacing:-.02em}.sub{margin:0 0 15px;color:var(--muted);font-size:13px}.claimbox{text-align:center;padding:25px 20px}.claimbox h2{font-size:22px}.claimbox .sub{margin:0 0 17px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;background:var(--green);color:#fff;padding:12px 17px;font:750 14px/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:.15s}.btn:hover{background:var(--green2);transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.btn.secondary{background:#eff7f0;color:var(--green);border:1px solid #cfe2d2}.btn.blue{background:var(--blue)}.btn.gold{background:#fff8dd;color:#5d4b12;border:1px solid #efdf9e}.status{min-height:20px;margin-top:10px;color:var(--green);font-size:12px}.status.error{color:#b42318}
+.hidden{display:none!important}.keyword{background:#fff9df;border:1px solid #efdc8c;color:#183b26;border-radius:12px;padding:16px;font-size:clamp(20px,3vw,26px);font-weight:850;overflow-wrap:anywhere;margin:13px 0}.buttonrow{display:flex;gap:9px;flex-wrap:wrap}.buttonrow .btn{flex:0 0 auto}
+.section-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}.icon{width:34px;height:34px;border-radius:10px;background:var(--green3);color:var(--green);display:grid;place-items:center;font-size:17px;font-weight:900;flex:0 0 34px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mini{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fcfefc}.mini h3{font-size:14px;margin:0 0 9px}.steps{display:grid;gap:10px}.step{display:flex;gap:10px;align-items:flex-start;font-size:13px}.num{width:23px;height:23px;flex:0 0 23px;border-radius:50%;background:var(--green3);color:var(--green);display:grid;place-items:center;font-weight:850;font-size:11px}.step b{display:block;font-size:13px}.step p{margin:1px 0 0;color:var(--muted);font-size:12px}
+.searchbar{display:flex;gap:8px;margin:12px 0}.searchbar input{min-width:0;flex:1;border:1px solid #cbdccf;border-radius:10px;padding:12px 13px;font:14px system-ui,sans-serif;outline:none}.searchbar input:focus{border-color:var(--green2);box-shadow:0 0 0 3px #137a4518}.querychips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.chip{border:1px solid #dbe8dd;background:#f7fbf7;color:#34523f;padding:7px 10px;border-radius:30px;font-size:11px;cursor:pointer}.chip:hover{border-color:var(--green2);background:var(--green3)}
+textarea{width:100%;min-height:235px;resize:vertical;border:1px solid #d7e4da;border-radius:11px;padding:14px;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:#24362b;background:#fbfdfb}.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ai-card{border:1px solid var(--line);border-radius:13px;padding:15px}.ai-title{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:850;margin-bottom:8px}.ai-title span{font-size:22px}.ai-card ol{padding-left:19px;margin:8px 0;color:#48594e;font-size:12px}.ai-card li{padding:2px 0}.sourcebox{border:1px solid #e7e0c4;background:#fffdf5;border-radius:12px;padding:13px;margin-top:13px;font-size:12px}.sourcebox a{color:var(--green);font-weight:750}.sourcebox p{margin:5px 0;color:#5d685f}.note{background:#fff8e8;border:1px solid #efdfb8;border-radius:12px;padding:14px 16px;margin-top:14px;color:#6b5727;font-size:12px}.footer{text-align:center;color:#829087;font-size:11px;padding:23px 0 0}
+
+.mode-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 8px}.mode-tab{border:1px solid #cfe2d2;background:#f4faf5;color:var(--green);border-radius:10px;padding:11px 16px;font:750 13px system-ui;cursor:pointer}.mode-tab.active{background:var(--green);color:#fff;border-color:var(--green)}.mode-panel[hidden]{display:none!important}.field-label{display:block;font-size:12px;font-weight:750;margin:10px 0 6px}.field-input{width:100%;border:1px solid #cbdccf;border-radius:10px;padding:12px 13px;font:14px system-ui,sans-serif;margin-bottom:5px}.field-input:focus{outline:0;border-color:var(--green2);box-shadow:0 0 0 3px #137a4518}.mode-help{font-size:12px;color:var(--muted);margin:5px 0 12px}.guide-toggle{padding:0;overflow:hidden}
+.guide-summary{display:flex;align-items:center;gap:12px;list-style:none;padding:19px 21px;cursor:pointer;user-select:none}
+.guide-summary::-webkit-details-marker{display:none}
+.guide-summary-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.guide-summary-copy strong{font-size:16px;line-height:1.35}
+.guide-summary-copy small{font-size:12px;color:var(--muted)}
+.guide-toggle-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:50%;background:var(--green3);color:var(--green);font-size:21px;font-weight:700;transition:transform .2s,background .2s}
+.guide-toggle[open] .guide-toggle-icon{transform:rotate(45deg);background:var(--green);color:#fff}
+.guide-content{padding:0 21px 21px;border-top:1px solid #edf2ed;animation:guideReveal .22s ease-out}
+@keyframes guideReveal{from{opacity:.35;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.guide-summary{padding:16px;gap:9px}.guide-summary-copy strong{font-size:14px}.guide-content{padding:0 16px 16px}}
+
+@media(max-width:760px){.grid2,.ai-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}}
+@media(max-width:520px){.page{padding:17px 12px 40px}.hero{padding:23px 19px}.card{padding:16px}.stats{gap:8px}.stat{padding:11px}.buttonrow .btn{flex:1}.searchbar{flex-direction:column}.searchbar .btn{width:100%}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="topbar"><div class="logo">SN</div><div class="brand">STAFF NOW<small>Blog comment research workspace</small></div></header>
+<section class="hero"><div class="eyebrow">Shared keyword claim system</div><h1>Blog Comment Research Workspace</h1><p>Claim a shared keyword, discover relevant blog articles with 25 Google search footprints, evaluate comment opportunities, and prepare thoughtful comments with ChatGPT or Gemini. Your keyword assignment is protected by the existing shared Supabase claim system.</p></section>
+<section class="stats" aria-label="Keyword availability">
+  <div class="stat"><span>Total keywords</span><strong id="totalCount">337</strong></div>
+  <div class="stat"><span>Available</span><strong id="availableCount">—</strong></div>
+  <div class="stat"><span>Already claimed</span><strong id="usedCount">—</strong></div>
+</section>
+<section class="card claimbox">
+  <h2>Get your research keyword</h2>
+  <p class="sub">Claim one available keyword for your blog comment research.</p>
+  <button class="btn" id="claimBtn">✦ Claim a Keyword</button>
+  <div class="status" id="claimStatus" aria-live="polite"></div>
+</section>
+<div class="status" id="connectionStatus" aria-live="polite" style="text-align:center"></div>
+
+<section class="card hidden" id="assigned">
+  <div class="section-head"><div class="icon">✓</div><div><h2>Your keyword is assigned</h2><div class="sub" style="margin:0">This keyword is now reserved globally.</div></div></div>
+  <div class="keyword" id="keyword"></div>
+  <div class="buttonrow"><button class="btn secondary" id="copyKeyword">▣ Copy Keyword</button><button class="btn gold" id="buildBlogFootprintsTop">⌕ Generate Blog Search Footprints</button></div>
+<section class="card" id="blogCommentWorkspace" style="margin-top:16px">
+  <div class="section-head"><div class="icon">✍</div><div><h2>Blog Comment Research &amp; Outreach</h2><p class="sub" style="margin:0">Find relevant blog posts with Google footprints, review whether comments are open, and prepare a thoughtful comment with ChatGPT or Gemini.</p></div></div>
+  <div class="mini" style="margin:12px 0 16px;background:#f5faf6">
+    <h3>How this workflow works</h3>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><div><b>Choose a keyword</b><p>Claim a shared keyword or enter another niche phrase.</p></div></div>
+      <div class="step"><span class="num">2</span><div><b>Find blog articles</b><p>Generate 25 Google footprints and search each query.</p></div></div>
+      <div class="step"><span class="num">3</span><div><b>Check the opportunity</b><p>Review article relevance, comment availability, quality, and site rules.</p></div></div>
+      <div class="step"><span class="num">4</span><div><b>Prepare an AI prompt</b><p>Enter the article URL and context, then generate a comment prompt.</p></div></div>
+      <div class="step"><span class="num">5</span><div><b>Review and submit manually</b><p>Use ChatGPT or Gemini, verify the draft, and submit only if appropriate.</p></div></div>
+    </div>
+  </div>
+  <label class="field-label" for="blogKeyword">Target keyword / niche</label>
+  <input class="field-input" id="blogKeyword" type="text" placeholder="Your target keyword or niche">
+  <p class="mode-help">Your claimed keyword is filled in automatically. You can change it for this research session; this does not change your shared keyword claim.</p>
+  <div class="buttonrow" style="margin:10px 0"><button class="btn" id="buildBlogFootprints">Generate Google Search Footprints</button><button class="btn secondary" id="copyBlogFootprints">▣ Copy All Search Queries</button></div>
+  <div id="blogFootprintResults" class="mini" style="display:none;margin-top:12px">
+    <h3>Google search queries</h3><p class="mode-help">Select Search to open an individual query in Google. Review the actual page and its current comment policy; a footprint does not guarantee that comments are open.</p>
+    <div id="blogFootprintList" style="display:grid;gap:8px"></div>
+  </div>
+  <div class="note"><b>Search tip:</b> In Google, use Tools → Any time → Past month or Past year to prioritize recent posts. Combine operators when useful. The “Comments are closed” footprint can help identify pages mentioning closed comments; inspect newer posts before deciding a site is inactive. Comment links are often marked nofollow or UGC, so prioritize genuine engagement, relevant referral traffic, and relationships—not link dropping.</div>
+  <hr style="border:0;border-top:1px solid #e7eee8;margin:20px 0">
+  <h3 style="margin:0 0 5px">Create a blog comment prompt</h3>
+  <p class="mode-help">Add the exact blog post URL and optional context. The generated prompt asks the AI to assess relevance and comment suitability before drafting.</p>
+  <label class="field-label" for="blogPostUrl">Blog post URL</label>
+  <input class="field-input" id="blogPostUrl" type="url" placeholder="https://example.com/relevant-blog-post" autocomplete="url">
+  <label class="field-label" for="blogCommentAngle">Comment angle / useful point (optional)</label>
+  <input class="field-input" id="blogCommentAngle" type="text" placeholder="e.g. add a practical perspective, answer a question, share a useful clarification">
+  <label class="field-label" for="blogCommentNotes">Post context, site rules, or relevant business context (optional)</label>
+  <textarea id="blogCommentNotes" style="min-height:90px" placeholder="Paste the article excerpt, comment policy, or factual context that the AI may need."></textarea>
+  <div class="buttonrow" style="margin-top:10px"><button class="btn" id="generateBlogCommentPrompt">Generate Blog Comment Prompt</button></div>
+  <div class="status" id="blogCommentStatus" aria-live="polite">Claim a keyword or enter a target keyword to begin blog research.</div>
+  <textarea id="blogCommentPrompt" class="hidden" readonly aria-label="Blog comment prompt"></textarea>
+  <div class="buttonrow" id="blogCommentActions" style="display:none;margin-top:10px"><button class="btn" id="copyBlogCommentPrompt">▣ Copy Prompt</button><a class="btn secondary" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT ↗</a><a class="btn secondary" href="https://gemini.google.com/" target="_blank" rel="noopener">Open Gemini ↗</a></div>
+  <div class="ai-card" style="margin-top:14px;background:#f5faf6;border:1px solid #dce9df">
+    <div class="ai-title"><span>✦</span> How to use this prompt in ChatGPT or Gemini</div>
+    <ol style="padding-left:20px;margin:9px 0 0;line-height:1.65;font-size:13px;color:#48594e">
+      <li>Search Google using the generated footprints and open a relevant article.</li>
+      <li>Check the article topic, publication date, comment section, and the site's comment or linking rules.</li>
+      <li>Paste the exact blog post URL and any useful context above, then click <b>Generate Blog Comment Prompt</b>.</li>
+      <li>Click <b>Copy Prompt</b>, open ChatGPT or Gemini, paste the prompt, and submit it.</li>
+      <li>Review the draft. Only submit a comment that adds genuine value and follows the site's rules; add a link only when it is directly useful and permitted.</li>
+    </ol>
+    <p style="font-size:12px;color:#63766a;margin:9px 0 0"><b>Important:</b> The Open buttons do not send the prompt automatically. You must copy and paste it. This workspace does not submit comments or create backlinks.</p>
+  </div>
+  <div class="note"><b>Quality and transparency:</b> Do not automate comments, use spun or repetitive text, invent personal experience, or post keyword-rich links just to obtain a backlink. If you represent a business or have a relevant affiliation, be transparent when the context or site rules call for it. If comments are closed or the page is not relevant, do not try to bypass the restriction.</div>
+</section>
+</section>
+<footer class="footer">Staff Now · Blog Comment Research Workspace · Shared Supabase keyword claims</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script>
+const KEYWORDS=["temp agency Ohio","staffing services Ohio","employment agency Ohio","temporary staffing agency Columbus OH","temporary staffing agency Cincinnati OH","temporary staffing agency Dayton OH","temporary staffing agency Cleveland OH","temporary staffing agency Toledo OH","temporary staffing agency Akron OH","temporary staffing agency Canton OH","temporary staffing agency Grove City OH","temporary staffing agency Dublin OH","temporary staffing agency Westerville OH","temporary staffing services Columbus OH","temporary staffing services Cincinnati OH","temporary staffing services Dayton OH","temporary staffing services Cleveland OH","temporary staffing services Toledo OH","temporary staffing services Akron OH","temporary staffing services Canton OH","temporary staffing services Grove City OH","temporary staffing services Dublin OH","temporary staffing services Westerville OH","temporary workers Columbus OH","temporary workers Cincinnati OH","temporary workers Dayton OH","temporary workers Cleveland OH","temporary workers Toledo OH","temporary workers Akron OH","temporary workers Canton OH","temporary workers Grove City OH","temporary workers Dublin OH","temporary workers Westerville OH","temp agency Columbus OH","temp agency Cincinnati OH","temp agency Dayton OH","temp agency Cleveland OH","temp agency Toledo OH","temp agency Akron OH","temp agency Canton OH","temp agency Grove City OH","temp agency Dublin OH","temp agency Westerville OH","warehouse staffing agency Columbus OH","warehouse staffing agency Cincinnati OH","warehouse staffing agency Cleveland OH","warehouse staffing services Columbus OH","warehouse staffing services Cincinnati OH","warehouse staffing services Cleveland OH","warehouse workers Columbus OH","warehouse workers Cincinnati OH","warehouse workers Cleveland OH","distribution center staffing Columbus OH","distribution center staffing Cincinnati OH","distribution center staffing Cleveland OH","manufacturing staffing agency Columbus OH","manufacturing staffing agency Cincinnati OH","manufacturing staffing agency Dayton OH","manufacturing staffing agency Akron OH","manufacturing staffing agency Canton OH","manufacturing staffing services Columbus OH","manufacturing staffing services Cincinnati OH","manufacturing staffing services Dayton OH","manufacturing staffing services Akron OH","manufacturing staffing services Canton OH","production workers Columbus OH","production workers Cincinnati OH","production workers Dayton OH","factory staffing Columbus OH","factory staffing Cincinnati OH","factory staffing Dayton OH","factory staffing Akron OH","factory staffing Canton OH","industrial staffing agency Columbus OH","industrial staffing agency Cincinnati OH","industrial staffing agency Dayton OH","industrial staffing agency Akron OH","industrial staffing agency Canton OH","industrial staffing services Columbus OH","industrial staffing services Cincinnati OH","industrial staffing services Dayton OH","industrial staffing services Akron OH","industrial staffing services Canton OH","industrial labor Columbus OH","industrial labor Cincinnati OH","industrial labor Dayton OH","industrial labor Akron OH","industrial labor Canton OH","skilled industrial workers Columbus OH","skilled industrial workers Cincinnati OH","skilled industrial workers Dayton OH","skilled industrial workers Akron OH","skilled industrial workers Canton OH","logistics staffing agency Columbus OH","logistics staffing agency Cincinnati OH","logistics staffing agency Cleveland OH","logistics staffing services Columbus OH","logistics staffing services Cincinnati OH","logistics staffing services Cleveland OH","shipping and receiving staffing Columbus OH","shipping and receiving staffing Cincinnati OH","shipping and receiving staffing Cleveland OH","logistics workers Columbus OH","logistics workers Cincinnati OH","logistics workers Cleveland OH","forklift staffing agency Columbus OH","forklift staffing agency Cincinnati OH","forklift staffing agency Cleveland OH","forklift operators Columbus OH","forklift operators Cincinnati OH","forklift operators Cleveland OH","forklift staffing services Columbus OH","forklift staffing services Cincinnati OH","forklift staffing services Cleveland OH","warehouse forklift workers Columbus OH","warehouse forklift workers Cincinnati OH","warehouse forklift workers Cleveland OH","general labor staffing agency Columbus OH","general labor staffing agency Cincinnati OH","general labor staffing agency Dayton OH","general labor staffing agency Cleveland OH","general labor staffing agency Akron OH","general labor staffing agency Canton OH","general labor workers Columbus OH","general labor workers Cincinnati OH","general labor workers Dayton OH","general labor workers Cleveland OH","general labor workers Akron OH","general labor workers Canton OH","labor staffing services Columbus OH","labor staffing services Cincinnati OH","labor staffing services Dayton OH","labor staffing services Cleveland OH","labor staffing services Toledo OH","labor staffing services Akron OH","labor staffing services Canton OH","labor staffing services Grove City OH","labor staffing services Dublin OH","labor staffing services Westerville OH","general labor temp jobs Columbus OH","general labor temp jobs Cincinnati OH","general labor temp jobs Dayton OH","general labor temp jobs Cleveland OH","general labor temp jobs Akron OH","general labor temp jobs Canton OH","office staffing agency Cleveland OH","office staffing agency Akron OH","office staffing agency Canton OH","administrative staffing Cleveland OH","administrative staffing Akron OH","administrative staffing Canton OH","clerical staffing agency Cleveland OH","clerical staffing agency Akron OH","clerical staffing agency Canton OH","office temp workers Cleveland OH","office temp workers Akron OH","office temp workers Canton OH","staffing solutions for employers Columbus OH","staffing solutions for employers Cincinnati OH","staffing solutions for employers Dayton OH","staffing solutions for employers Cleveland OH","staffing solutions for employers Toledo OH","staffing solutions for employers Akron OH","staffing solutions for employers Canton OH","staffing solutions for employers Grove City OH","staffing solutions for employers Dublin OH","staffing solutions for employers Westerville OH","hire temporary employees Columbus OH","hire temporary employees Cincinnati OH","hire temporary employees Dayton OH","hire temporary employees Cleveland OH","hire temporary employees Toledo OH","hire temporary employees Akron OH","hire temporary employees Canton OH","hire temporary employees Grove City OH","hire temporary employees Dublin OH","hire temporary employees Westerville OH","outsourcing recruitment Columbus OH","outsourcing recruitment Cincinnati OH","outsourcing recruitment Dayton OH","outsourcing recruitment Cleveland OH","outsourcing recruitment Toledo OH","outsourcing recruitment Akron OH","outsourcing recruitment Canton OH","outsourcing recruitment Grove City OH","outsourcing recruitment Dublin OH","outsourcing recruitment Westerville OH","workforce solutions Columbus OH","workforce solutions Cincinnati OH","workforce solutions Dayton OH","workforce solutions Cleveland OH","workforce solutions Toledo OH","workforce solutions Akron OH","workforce solutions Canton OH","workforce solutions Grove City OH","workforce solutions Dublin OH","workforce solutions Westerville OH","staffing agency Ohio Columbus OH","staffing agency Ohio Cincinnati OH","staffing agency Ohio Dayton OH","staffing agency Ohio Cleveland OH","staffing agency Ohio Toledo OH","staffing agency Ohio Akron OH","staffing agency Ohio Canton OH","staffing agency Ohio Grove City OH","staffing agency Ohio Dublin OH","staffing agency Ohio Westerville OH","temp agency Ohio Columbus OH","temp agency Ohio Cincinnati OH","temp agency Ohio Dayton OH","temp agency Ohio Cleveland OH","temp agency Ohio Toledo OH","temp agency Ohio Akron OH","temp agency Ohio Canton OH","temp agency Ohio Grove City OH","temp agency Ohio Dublin OH","temp agency Ohio Westerville OH","staffing services Ohio Columbus OH","staffing services Ohio Cincinnati OH","staffing services Ohio Dayton OH","staffing services Ohio Cleveland OH","staffing services Ohio Toledo OH","staffing services Ohio Akron OH","staffing services Ohio Canton OH","staffing services Ohio Grove City OH","staffing services Ohio Dublin OH","staffing services Ohio Westerville OH","employment agency Ohio Columbus OH","employment agency Ohio Cincinnati OH","employment agency Ohio Dayton OH","employment agency Ohio Cleveland OH","employment agency Ohio Toledo OH","employment agency Ohio Akron OH","employment agency Ohio Canton OH","employment agency Ohio Grove City OH","employment agency Ohio Dublin OH","employment agency Ohio Westerville OH","clerical staffing agency Youngstown OH","clerical staffing agency Mansfield OH","clerical staffing agency Springfield OH","clerical staffing agency Newark OH","clerical staffing agency Grove City OH","clerical staffing agency Dublin OH","clerical staffing agency Westerville OH","clerical staffing agency Reynoldsburg OH","clerical staffing agency Fairfield OH","clerical staffing agency Hamilton OH","clerical staffing agency Middletown OH","office temp workers Columbus OH","office temp workers Cincinnati OH","office temp workers Dayton OH","office temp workers Toledo OH","office temp workers Youngstown OH","office temp workers Mansfield OH","office temp workers Springfield OH","office temp workers Newark OH","office temp workers Grove City OH","office temp workers Dublin OH","office temp workers Westerville OH","office temp workers Reynoldsburg OH","office temp workers Fairfield OH","office temp workers Hamilton OH","office temp workers Middletown OH","staffing solutions for employers Youngstown OH","staffing solutions for employers Mansfield OH","staffing solutions for employers Springfield OH","staffing solutions for employers Newark OH","staffing solutions for employers Reynoldsburg OH","staffing solutions for employers Fairfield OH","staffing solutions for employers Hamilton OH","staffing solutions for employers Middletown OH","hire temporary employees Youngstown OH","hire temporary employees Mansfield OH","hire temporary employees Springfield OH","hire temporary employees Newark OH","hire temporary employees Reynoldsburg OH","hire temporary employees Fairfield OH","hire temporary employees Hamilton OH","hire temporary employees Middletown OH","outsourcing recruitment Youngstown OH","outsourcing recruitment Mansfield OH","outsourcing recruitment Springfield OH","outsourcing recruitment Newark OH","outsourcing recruitment Reynoldsburg OH","outsourcing recruitment Fairfield OH","outsourcing recruitment Hamilton OH","outsourcing recruitment Middletown OH","workforce solutions Youngstown OH","workforce solutions Mansfield OH","workforce solutions Springfield OH","workforce solutions Newark OH","workforce solutions Reynoldsburg OH","workforce solutions Fairfield OH","workforce solutions Hamilton OH","workforce solutions Middletown OH","staffing agency Ohio Youngstown OH","staffing agency Ohio Mansfield OH","staffing agency Ohio Springfield OH","staffing agency Ohio Newark OH","staffing agency Ohio Reynoldsburg OH","staffing agency Ohio Fairfield OH","staffing agency Ohio Hamilton OH","staffing agency Ohio Middletown OH","temp agency Ohio Youngstown OH","temp agency Ohio Mansfield OH","temp agency Ohio Springfield OH","temp agency Ohio Newark OH","temp agency Ohio Reynoldsburg OH","temp agency Ohio Fairfield OH","temp agency Ohio Hamilton OH","temp agency Ohio Middletown OH","staffing services Ohio Youngstown OH","staffing services Ohio Mansfield OH","staffing services Ohio Springfield OH","staffing services Ohio Newark OH","staffing services Ohio Reynoldsburg OH","staffing services Ohio Fairfield OH","staffing services Ohio Hamilton OH","staffing services Ohio Middletown OH","employment agency Ohio Youngstown OH","employment agency Ohio Mansfield OH","employment agency Ohio Springfield OH","employment agency Ohio Newark OH","employment agency Ohio Reynoldsburg OH","employment agency Ohio Fairfield OH","employment agency Ohio Hamilton OH","employment agency Ohio Middletown OH","Staff Now Ohio","StaffNowOhio","Staff Now staffing agency Ohio","Staff Now Ohio jobs","Staff Now Ohio temporary staffing","Staff Now Ohio warehouse staffing","Staff Now Ohio manufacturing staffing","Staff Now Ohio employers","Staff Now Ohio hiring","Staff Now Ohio employment opportunities"];
+const $=id=>document.getElementById(id);
+let client=null,claim=null;
+$('totalCount').textContent=KEYWORDS.length;
+function setStatus(message,error=false){$('claimStatus').textContent=message;$('claimStatus').classList.toggle('error',error)}
+function renderClaim(){
+ if(!claim)return;
+ $('assigned').classList.remove('hidden');
+ $('keyword').textContent=claim.keyword;
+ $('blogKeyword').value=claim.keyword;
+}
+async function refreshStats(){
+ if(!client)return;
+ const {data,error}=await client.rpc('forum_keyword_stats',{p_keywords:KEYWORDS});
+ if(error){$('connectionStatus').textContent='Could not load global availability. '+error.message;return}
+ const row=Array.isArray(data)?data[0]:data;
+ if(row){$('totalCount').textContent=row.total;$('usedCount').textContent=row.used;$('availableCount').textContent=row.available}
+}
+async function connect(){
+ const cfg=window.STAFFNOW_SUPABASE||{};
+ if(!window.supabase?.createClient)throw new Error('Supabase client did not load. Check your internet connection and reload.');
+ if(!cfg.url||!cfg.key)throw new Error('Supabase configuration is missing from config.js.');
+ client=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+ const {error}=await client.rpc('forum_keyword_stats',{p_keywords:KEYWORDS});
+ if(error)throw new Error(error.message+' — run the supplied supabase_schema_seed.sql migration.');
+ $('connectionStatus').textContent='Connected · shared keyword claims are active across devices.';
+ await refreshStats();
+}
+$('claimBtn').addEventListener('click',async()=>{
+ if(claim)return;
+ if(!client){setStatus('Global claim service is unavailable. Please reload or contact the site administrator.',true);return}
+ $('claimBtn').disabled=true;$('claimBtn').textContent='Assigning keyword…';setStatus('');
+ const {data,error}=await client.rpc('claim_forum_keyword',{p_keywords:KEYWORDS});
+ if(error){
+   $('claimBtn').disabled=false;$('claimBtn').textContent='✦ Claim a Keyword';
+   setStatus(error.message.includes('NO_KEYWORDS_AVAILABLE')?'All keywords have already been claimed.':'Could not claim a keyword. '+error.message,true);
+   await refreshStats();return;
+ }
+ const row=Array.isArray(data)?data[0]:data;
+ if(!row?.keyword){$('claimBtn').disabled=false;$('claimBtn').textContent='✦ Claim a Keyword';setStatus('No keyword was returned. Please try again.',true);return}
+ claim={keyword:row.keyword,claimed_at:row.claimed_at};
+ renderClaim();
+ $('claimBtn').textContent='Keyword Claimed ✓';
+ setStatus('Keyword successfully claimed.');
+ await refreshStats();
+});
+async function copyText(value,button,label){
+ try{await navigator.clipboard.writeText(value)}catch(e){const t=document.createElement('textarea');t.value=value;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+ button.textContent='Copied ✓';setTimeout(()=>button.textContent=label,1500);
+}
+$('copyKeyword').addEventListener('click',()=>copyText(claim.keyword,$('copyKeyword'),'▣ Copy Keyword'));
+function googleSearch(query){window.open('https://www.google.com/search?q='+encodeURIComponent(query),'_blank','noopener,noreferrer')}
+const BLOG_FOOTPRINTS=[
+ {category:'WordPress Blog Footprints',items:[
+  '"{kw}" "Leave a Reply"','"{kw}" "Leave a Comment"','"{kw}" "Your email address will not be published"','"{kw}" "Notify me of follow-up comments"','"{kw}" "Proudly powered by WordPress" "Leave a comment"','"{kw}" "Comments are closed" -site:youtube.com','"{kw}" inurl:blog "post a comment"','"{kw}" "Save my name, email, and website in this browser"']},
+ {category:'Blogger / Blogspot Footprints',items:[
+  '"{kw}" site:blogspot.com "Post a Comment"','"{kw}" "Powered by Blogger" "comments"','"{kw}" "Subscribe to: Post Comments (Atom)"']},
+ {category:'Third-Party Commenting Systems',items:[
+  '"{kw}" "CommentLuv enabled"','"{kw}" "This site uses Akismet to reduce spam"','"{kw}" "Powered by Disqus"','"{kw}" "Add a comment" "Disqus"','"{kw}" "Login with Twitter" "Post a comment"']},
+ {category:'High-Authority & Niche-Specific Footprints',items:[
+  'site:.edu "{kw}" "Leave a comment"','site:.org "{kw}" "Post a comment"','intitle:"{kw}" inurl:blog "Leave a reply"','inurl:"{slug}" "{year}" "Leave a comment"']},
+ {category:'Community & Forum-Style Discussions',items:[
+  '"{kw}" "Join the discussion"','"{kw}" "Share your thoughts" "Name" "Email"','"{kw}" "What do you think?" "Leave a comment"','"{kw}" inurl:forum "post reply"','"{kw}" "Login to reply" OR "Sign in to comment"']}
+];
+function blogKeyword(){return ($('blogKeyword').value.trim()||(claim?.keyword||'')).trim()}
+function slugify(value){return value.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+function buildBlogQueries(){
+ const kw=blogKeyword();if(!kw){$('blogCommentStatus').textContent='Enter a target keyword first.';$('blogCommentStatus').classList.add('error');return []}
+ const year=new Date().getFullYear(),slug=slugify(kw);
+ return BLOG_FOOTPRINTS.flatMap(group=>group.items.map((template,i)=>({category:group.category,index:i+1,query:template.replaceAll('{kw}',kw).replaceAll('{slug}',slug).replaceAll('{year}',String(year))})));
+}
+$('buildBlogFootprints').addEventListener('click',()=>{
+ const queries=buildBlogQueries();if(!queries.length)return;
+ $('blogFootprintList').innerHTML='';
+ let last='';queries.forEach(item=>{
+  if(item.category!==last){const h=document.createElement('h4');h.textContent=item.category;h.style.cssText='margin:12px 0 2px;color:#075b35;font-size:13px';$('blogFootprintList').appendChild(h);last=item.category}
+  const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #edf2ed;padding:7px 0';
+  const q=document.createElement('span');q.textContent=item.query;q.style.cssText='font-size:12px;overflow-wrap:anywhere;flex:1;min-width:220px';
+  const b=document.createElement('button');b.className='btn secondary';b.textContent='Search Google ↗';b.style.padding='8px 10px';b.addEventListener('click',()=>googleSearch(item.query));row.append(q,b);$('blogFootprintList').appendChild(row);
+ });
+ $('blogFootprintResults').style.display='block';$('blogCommentStatus').textContent='25 search footprints generated for: '+blogKeyword();$('blogCommentStatus').classList.remove('error');
+});
+$('buildBlogFootprintsTop').addEventListener('click',()=>{$('blogCommentWorkspace').scrollIntoView({behavior:'smooth',block:'start'});$('buildBlogFootprints').click()});
+$('copyBlogFootprints').addEventListener('click',()=>{const q=buildBlogQueries();if(q.length)copyText(q.map(x=>x.query).join('\n'),$('copyBlogFootprints'),'▣ Copy All Search Queries')});
+function blogCommentPromptText(){
+ const kw=blogKeyword(),url=$('blogPostUrl').value.trim(),angle=$('blogCommentAngle').value.trim()||'Add a useful, specific perspective that contributes to the article discussion.',notes=$('blogCommentNotes').value.trim()||'No additional context supplied.';
+ return `You are helping prepare a genuine, useful comment on a blog article. Do not publish, submit, or claim to have submitted anything. Do not write a comment solely to place a backlink.\n\nTARGET KEYWORD / NICHE: "${kw}"\nBLOG POST URL: ${url}\nCOMMENT ANGLE: ${angle}\nARTICLE / SITE CONTEXT OR RULES: ${notes}\n\nFIRST, assess whether the article is genuinely relevant to the target topic and whether it appears to accept comments. If you can access the page, review its actual content, date, existing discussion, and comment policy. If you cannot access or verify the page, say so and ask for the article text or a relevant excerpt rather than inventing details. If comments are closed, the page is unrelated, or the site prohibits promotional or commercial comments, do not draft a submission.\n\nIF SUITABLE, write one concise, natural, specific comment that directly engages with a point in the article, adds a helpful observation or answer, and sounds like a real contribution to that discussion. Avoid generic praise such as “great post,” keyword stuffing, repetitive templates, sales language, and irrelevant questions. Do not copy the article. Do not invent personal experience, credentials, results, facts, or claims of having used a product or service.\n\nLINK POLICY: Do not add a link by default. Only suggest a link if it is directly relevant, genuinely useful to readers, allowed by the site's rules, and appropriate in the context. Never use keyword-stuffed anchor text or insert a link merely to obtain SEO value. If a link or business affiliation is relevant, be transparent and explain why it is useful. Do not bypass moderation, login requirements, CAPTCHA, or closed comments.\n\nOUTPUT: (1) brief suitability assessment, (2) the proposed comment, (3) whether a link is genuinely warranted and why (default: no link), and (4) a short checklist of facts or rules to verify before manual submission. Keep the tone helpful, respectful, and specific. The user will review and submit manually.`;
+}
+$('generateBlogCommentPrompt').addEventListener('click',()=>{
+ const url=$('blogPostUrl').value.trim();
+ if(!blogKeyword()){$('blogCommentStatus').textContent='Enter a target keyword first.';$('blogCommentStatus').classList.add('error');return}
+ try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw new Error()}catch{$('blogCommentStatus').textContent='Enter a valid blog post URL (https://...).';$('blogCommentStatus').classList.add('error');$('blogCommentPrompt').classList.add('hidden');$('blogCommentActions').style.display='none';return}
+ $('blogCommentPrompt').value=blogCommentPromptText();$('blogCommentPrompt').classList.remove('hidden');$('blogCommentActions').style.display='flex';$('blogCommentStatus').textContent='Prompt ready. Check the article relevance and comment policy before submitting.';$('blogCommentStatus').classList.remove('error');
+});
+$('copyBlogCommentPrompt').addEventListener('click',()=>copyText($('blogCommentPrompt').value,$('copyBlogCommentPrompt'),'▣ Copy Prompt'));
+
+connect().catch(error=>{$('connectionStatus').textContent='Database connection error: '+error.message;$('connectionStatus').classList.add('error');$('availableCount').textContent='—';$('claimBtn').disabled=true});
+</script>
+</body></html>
